@@ -1,0 +1,78 @@
+[
+  {
+    "id": "D-1",
+    "version": 1,
+    "caseId": "FEE-1",
+    "name": "东侧费用单",
+    "summary": "二次价格确认，联络副号 SIM-PRIVATE-7",
+    "visible": [
+      {
+        "partId": "v1",
+        "kind": "fee",
+        "text": "追加项目结算 120.00 元"
+      },
+      {
+        "partId": "v2",
+        "kind": "contact",
+        "text": "SIM-PRIVATE-7"
+      }
+    ],
+    "machine": [
+      {
+        "partId": "m1",
+        "kind": "fee",
+        "text": "追加结算 120.00"
+      },
+      {
+        "partId": "m2",
+        "kind": "unconfirmed",
+        "text": "SIM-RESTRICTED-NOTE"
+      }
+    ]
+  },
+  {
+    "id": "D-2",
+    "version": 1,
+    "caseId": "FEE-1",
+    "name": "限制资料与改价记录",
+    "summary": "改价说明",
+    "visible": [
+      {
+        "partId": "v1",
+        "kind": "explanation",
+        "text": "报价更正，依据工作人员复核"
+      }
+    ],
+    "machine": []
+  },
+  {
+    "id": "D-2",
+    "version": 2,
+    "caseId": "FEE-1",
+    "name": "改价复查",
+    "summary": "日期更正",
+    "visible": [
+      {
+        "partId": "v1",
+        "kind": "explanation",
+        "text": "报价更正，依据二次签收"
+      }
+    ],
+    "machine": []
+  },
+  {
+    "id": "D-3",
+    "version": 1,
+    "caseId": "FEE-2",
+    "name": "另一受理费用单",
+    "summary": "独立项目",
+    "visible": [
+      {
+        "partId": "v0",
+        "kind": "fee",
+        "text": "另一笔合成费用"
+      }
+    ],
+    "machine": []
+  }
+]

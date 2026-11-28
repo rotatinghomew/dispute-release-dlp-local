@@ -1,0 +1,29 @@
+[
+  {
+    "notice": "CL-1",
+    "document": "D-1",
+    "version": 1,
+    "classes": {
+      "fee": "visible",
+      "contact": "mask",
+      "unconfirmed": "hold"
+    }
+  },
+  {
+    "notice": "CL-2",
+    "document": "D-2",
+    "version": 1,
+    "classes": {
+      "explanation": "visible"
+    }
+  },
+  {
+    "notice": "CL-3",
+    "document": "D-2",
+    "version": 1,
+    "supersedes": "CL-2",
+    "classes": {
+      "explanation": "hold"
+    }
+  }
+]
