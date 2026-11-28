@@ -7,6 +7,8 @@
     "node": "22.23.4"
   },
   "scripts": {
+    "start": "node src/server.js",
+    "demo": "node scripts/demo.mjs",
     "samples": "node scripts/inspect-samples.mjs",
     "test": "node --test"
   }

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>争议材料外送演练台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>争议材料外送演练台</h1>
+      <p class="subtitle">合成数据 · 仅本机 · 防泄漏预览与签收核对</p>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="功能">
+      <button data-tab="cases" class="active" type="button">案件</button>
+      <button data-tab="recipient" type="button">收件方查询</button>
+      <button data-tab="audit" type="button">事件与审计</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-cases" class="view">
+      <div class="layout">
+        <aside class="panel">
+          <h2>案件</h2>
+          <ul id="case-list" class="list"></ul>
+          <form id="case-change-form" class="stack hidden">
+            <h3>改案</h3>
+            <label>收件方 <input name="party" required></label>
+            <label>用途 <input name="purpose" required></label>
+            <label>必需片段（每行：材料,版本,片段）<textarea name="required" rows="3"></textarea></label>
+            <button type="submit">提交改案</button>
+          </form>
+        </aside>
+
+        <div class="content">
+          <div id="case-empty" class="empty">选择左侧案件开始预览。</div>
+          <div id="case-detail" class="hidden">
+            <section class="panel">
+              <div class="panel-head">
+                <h2 id="case-title"></h2>
+                <div class="badges" id="case-badges"></div>
+              </div>
+              <div id="case-summary" class="grid"></div>
+              <div id="case-alerts" class="stack"></div>
+              <div class="actions">
+                <button id="btn-new-review" type="button">建立审核草稿</button>
+                <button id="btn-accept" type="button">登记调解方范围接受</button>
+                <button id="btn-toggle-case-change" type="button">改案…</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2>审核员视图：实际能送的内容与遮蔽依据</h2>
+              <div id="review-status"></div>
+              <div id="checklist"></div>
+              <div id="document-list" class="documents"></div>
+            </section>
+
+            <section class="panel">
+              <h2>收件方最终可见预览</h2>
+              <p class="hint">以下内容与暂扣原文无关；摘要、页眉、引用标题与附件名均已按分类口径清洗。</p>
+              <div id="recipient-preview"></div>
+            </section>
+
+            <section class="panel">
+              <h2>包与收件台</h2>
+              <div id="packets"></div>
+              <h3>收件台入站记录</h3>
+              <div id="receiver-history"></div>
+            </section>
+
+            <section class="panel">
+              <h2>材料与分类事件（演练）</h2>
+              <div class="two-col">
+                <form id="classification-form" class="stack">
+                  <h3>提交分类更正</h3>
+                  <label>通知编号 <input name="notice" placeholder="CL-4" required></label>
+                  <label>材料编号 <input name="document" placeholder="D-1" required></label>
+                  <label>版本 <input name="version" type="number" min="1" value="1" required></label>
+                  <label>替代记录（可选） <input name="supersedes" placeholder="CL-1"></label>
+                  <label>字段定级（每行：字段,visible|mask|hold）<textarea name="classes" rows="3" placeholder="fee,hold"></textarea></label>
+                  <button type="submit">提交分类更正</button>
+                </form>
+                <form id="document-form" class="stack">
+                  <h3>替换材料版本</h3>
+                  <label>材料编号 <input name="id" placeholder="D-1" required></label>
+                  <label>版本 <input name="version" type="number" min="1" value="1" required></label>
+                  <label>材料 JSON <textarea name="json" rows="8" required></textarea></label>
+                  <button type="submit">替换并重新核对</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-recipient" class="view hidden">
+      <section class="panel narrow">
+        <h2>收件方按签收号核对</h2>
+        <p class="hint">只显示该签收号下实际开放的版本与完整程度；被暂扣内容不会出现。</p>
+        <form id="receipt-form" class="row">
+          <input name="id" placeholder="RCPT-0001" aria-label="签收号" required>
+          <button type="submit">查询</button>
+        </form>
+        <div id="receipt-result"></div>
+      </section>
+    </section>
+
+    <section id="view-audit" class="view hidden">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>事件与审计</h2>
+          <button id="btn-refresh-audit" type="button">刷新</button>
+        </div>
+        <div id="audit-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
