@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ME-1",
+    "envelope": "ENV-11",
+    "caseId": "FEE-1",
+    "party": "MED-4",
+    "status": "tmp-received",
+    "at": 6
+  },
+  {
+    "id": "ME-2",
+    "envelope": "ENV-11",
+    "caseId": "FEE-1",
+    "party": "MED-4",
+    "status": "unknown",
+    "at": 9
+  }
+]

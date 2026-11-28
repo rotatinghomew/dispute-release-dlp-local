@@ -1,5 +1,6 @@
 [
   "dispute-documents.json",
   "mediator-cases.json",
-  "classification-notices.json"
+  "classification-notices.json",
+  "receiver-notices.json"
 ]
